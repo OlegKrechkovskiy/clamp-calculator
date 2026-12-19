@@ -1,3 +1,4 @@
+import propTypes from 'prop-types';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -103,3 +104,10 @@ export default async function LocaleLayout({ children, params }) {
     </html>
   );
 }
+
+LocaleLayout.propTypes = {
+  children: propTypes.node.isRequired,
+  params: propTypes.shape({
+    locale: propTypes.string.isRequired,
+  }).isRequired,
+};

@@ -1,3 +1,4 @@
+import propTypes from 'prop-types';
 import { setRequestLocale } from 'next-intl/server';
 import ClampFunction from '@/components/ClampFunction/ClampFunction';
 import Example from '@/components/Example/Example';
@@ -15,3 +16,9 @@ export default async function HomePage({ params }) {
     </div>
   );
 }
+
+HomePage.propTypes = {
+  params: propTypes.shape({
+    locale: propTypes.string.isRequired,
+  }).isRequired,
+};

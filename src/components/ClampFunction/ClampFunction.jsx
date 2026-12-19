@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Fields from '@/components/Fields/Fields';
 import Popup from '@/components/Popup/Popup';
@@ -15,8 +15,9 @@ const ClampFunction = () => {
   const [maxValueSizePX, setMaxFontSizePX] = useState(32);
   const [pixelsPerRem, setPixelsPerRem] = useState(1);
   const [unitOfMeasurement, setUnitOfMeasurement] = useState('px');
-  const [isSwap, setIsSwap] = useState(false);
-  const [error, setError] = useState('');
+
+  const isSwap = minValueSizePX > maxValueSizePX;
+  const error = minWidthPX >= maxWidthPX ? t('minWidthError') : '';
 
   const fields = [
     {
@@ -83,21 +84,6 @@ const ClampFunction = () => {
     `clamp(${minValueSizePX}${unitOfMeasurement}, calc(${yAxisIntersection.toFixed(4)}${unitOfMeasurement} + ${(slope * 100).toFixed(4)}vw), ${maxValueSizePX}${unitOfMeasurement})`
     :
     `clamp(${maxValueSizePX}${unitOfMeasurement}, calc(${(slope * 100).toFixed(4)}vw + ${yAxisIntersection.toFixed(4)}${unitOfMeasurement}), ${minValueSizePX}${unitOfMeasurement})`
-
-
-  useEffect(() => {
-    if (minValueSizePX > maxValueSizePX) {
-      setIsSwap(true);
-    } else {
-      setIsSwap(false);
-    }
-
-    if (minWidthPX >= maxWidthPX) {
-      setError(t('minWidthError'));
-    } else {
-      setError('');
-    }
-  }, [minValueSizePX, maxValueSizePX, maxWidthPX, minWidthPX, t]);
 
   return (
     <div className='container'>
