@@ -81,7 +81,7 @@ const ClampFunction = () => {
     unitOfMeasurement,
   });
 
-  const error = errorCode === 'minWidthError' ? t('minWidthError') : '';
+  const error = errorCode === 'invalidInput' ? t('invalidInput') : errorCode === 'minWidthError' ? t('minWidthError') : '';
 
   return (
     <div className='container'>

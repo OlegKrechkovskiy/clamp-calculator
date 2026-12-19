@@ -21,6 +21,7 @@
   "minValueSize": "Minimum value size",
   "minViewportWidth": "Minimum viewport width",
   "minWidthError": "Minimum width cannot be greater than or equal to maximum width",
+  "invalidInput": "Please enter valid numbers in all fields",
   "pageNotFound": "Page not found",
   "blockWidth": "Width",
   "blockHeight": "Height",

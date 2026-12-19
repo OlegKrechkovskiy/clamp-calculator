@@ -3,45 +3,69 @@ import propTypes from 'prop-types';
 import styles from './Fields.module.scss';
 
 const Fields = ({ fields, unitOfMeasurement }) => {
-  const scheckinput = (event) => {
+  const handleChange = (field, event) => {
     const value = event.target.value;
+    if (value === '') return;
+    field.setFunc(Number(value));
+  };
 
-    if (value.startsWith('0')) {
-      event.target.value = value.slice(1);
-    } else {
-      event.target.value = value;
-    }
-  }
+  const handleDecrement = (field) => {
+    const min = field.id === 'pxRem' ? 1 : 0;
+    field.setFunc(Math.max(min, field.func - 1));
+  };
+
+  const handleIncrement = (field) => {
+    field.setFunc(field.func + 1);
+  };
 
   return (
     <>
-      {fields.map((field, index) => (
-        <div className={styles['block__item']} key={index}>
-          <div className={`${styles['block__title']} not_allocated`}>{field.title}</div>
-          <div className={`${styles['block__quantity']} not_allocated`} {...field.id === 'pxRem' && (unitOfMeasurement == 'px' || unitOfMeasurement == '%') && { disabled: true }}>
-            <span
-              className={styles['block__quantity-button']}
-              onClick={() => ( field.setFunc( +field.func <= 0 ? 0 : +field.func - 1))}
+      {fields.map((field, index) => {
+        const isDisabled =
+          field.id === 'pxRem' && (unitOfMeasurement === 'px' || unitOfMeasurement === '%');
+
+        return (
+          <div className={styles['block__item']} key={index}>
+            <label
+              className={`${styles['block__title']} not_allocated`}
+              htmlFor={field.id}
             >
-              -
-            </span>
-            <input
-              value={field.func}
-              className={styles['block__input']}
-              name={field.id}
-              type="number"
-              onChange={(e) =>(scheckinput(e), field.setFunc(Number(e.target.value)))}
-            />
-            <span
-              className={styles['block__quantity-button']}
-              data-quantity="+"
-              onClick={() => field.setFunc(field.func + 1)}
+              {field.title}
+            </label>
+            <div
+              className={`${styles['block__quantity']} not_allocated`}
+              {...isDisabled && { disabled: true }}
             >
-              +
-            </span>
+              <button
+                type="button"
+                className={styles['block__quantity-button']}
+                aria-label={`Decrease ${field.title}`}
+                onClick={() => handleDecrement(field)}
+              >
+                −
+              </button>
+              <input
+                id={field.id}
+                value={field.func}
+                className={styles['block__input']}
+                name={field.id}
+                type="number"
+                aria-valuenow={field.func}
+                aria-valuemin={field.id === 'pxRem' ? 1 : 0}
+                onChange={(event) => handleChange(field, event)}
+              />
+              <button
+                type="button"
+                className={styles['block__quantity-button']}
+                aria-label={`Increase ${field.title}`}
+                onClick={() => handleIncrement(field)}
+              >
+                +
+              </button>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </>
   );
 };
