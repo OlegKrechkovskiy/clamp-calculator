@@ -1,54 +1,54 @@
-name: uploading to ftpupload
-run-name: ${{ github.actor }} uploading to ftpupload  🚀
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-    types:
-      - closed
-jobs:
+# name: uploading to ftpupload
+# run-name: ${{ github.actor }} uploading to ftpupload  🚀
+# on:
+#   push:
+#     branches: [main]
+#   pull_request:
+#     branches: [main]
+#     types:
+#       - closed
+# jobs:
 
-  web-deploy:
-    # if: github.event.pull_request.merged == true
-    name: 🎉 Build & Deploy
-    runs-on: ubuntu-latest
+#   web-deploy:
+#     # if: github.event.pull_request.merged == true
+#     name: 🎉 Build & Deploy
+#     runs-on: ubuntu-latest
 
-    steps:
-      - name: 🚚 Get latest code
-        uses: actions/checkout@v3
+#     steps:
+#       - name: 🚚 Get latest code
+#         uses: actions/checkout@v3
 
-      - name: ⤵️ Use Node.js latest
-        uses: actions/setup-node@v4
-        with:
-          node-version: '>=22'
+#       - name: ⤵️ Use Node.js latest
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: '>=22'
 
-      - name: 🔧 install Project
-        uses: borales/actions-yarn@v4
-        with:
-          cmd: install # will run `yarn install` command
+#       - name: 🔧 install Project
+#         uses: borales/actions-yarn@v4
+#         with:
+#           cmd: install # will run `yarn install` command
 
-      - name: 🧐 lint Project
-        uses: borales/actions-yarn@v4
-        with:
-          cmd: lint
+#       - name: 🧐 lint Project
+#         uses: borales/actions-yarn@v4
+#         with:
+#           cmd: lint
 
-      - name: 🔨 Build Project
-        # run: |
-        #   npm install
-        #   npm run build
-        uses: borales/actions-yarn@v4
-        with:
-          cmd: build
-        env:
-          STATIC_EXPORT: 'true'
+#       - name: 🔨 Build Project
+#         # run: |
+#         #   npm install
+#         #   npm run build
+#         uses: borales/actions-yarn@v4
+#         with:
+#           cmd: build
+#         env:
+#           STATIC_EXPORT: 'true'
 
-      - name: 📂 Sync files
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          protocol: ftp
-          password: ${{ secrets.FTP_PASSWORD }}
-          username: ${{ secrets.FTP_USERNAME }}
-          local-dir: out/
-          server-dir: /htdocs/
+#       - name: 📂 Sync files
+#         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+#         with:
+#           server: ${{ secrets.FTP_SERVER }}
+#           protocol: ftp
+#           password: ${{ secrets.FTP_PASSWORD }}
+#           username: ${{ secrets.FTP_USERNAME }}
+#           local-dir: out/
+#           server-dir: /htdocs/

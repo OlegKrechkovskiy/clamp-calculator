@@ -45,13 +45,18 @@
 
   &-button {
     padding: 5px 10px;
-    font-size: 1.1rem;
+    min-height: 39px;
+    font-size: 1rem;
     border: 1px solid var(--grey);
+    border-radius: 0;
     color: var(--text_color);
+    background-color: transparent;
     cursor: pointer;
     transition: var(--transition);
+    outline: none;
 
     &:nth-child(1) {
+      font-size: 0.8rem;
       border-right: none;
       border-left: 1px solid var(--grey);
       border-bottom-left-radius: 6px;
@@ -68,6 +73,7 @@
     &:hover {
       background-color: var(--button_hover);
       color: var(--text_color_reverse);
+      border-color: var(--grey);
     }
   }
 

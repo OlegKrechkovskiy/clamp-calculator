@@ -2,6 +2,8 @@ name: checking errors and build
 run-name: checking errors and build 🗿
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [ main ]
     types:
