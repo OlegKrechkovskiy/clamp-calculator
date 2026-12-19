@@ -9,7 +9,7 @@ export default [
   js.configs.recommended,
   { ignores: ['node_modules/**', '.next/**', 'out/**', 'dist/**', 'coverage/**'] },
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['**/*.{js,jsx,mjs}'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',

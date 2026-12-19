@@ -8,10 +8,10 @@ const nextConfig = {
     // чтобы не блокировать деплой некритичными предупреждениями.
     ignoreDuringBuilds: true
   },
-  output: 'export',
-  trailingSlash: true,
+  output: process.env.STATIC_EXPORT === 'true' ? 'export' : undefined,
+  trailingSlash: process.env.STATIC_EXPORT === 'true',
   images: {
-    unoptimized: true
+    unoptimized: process.env.STATIC_EXPORT === 'true'
   }
 };
 

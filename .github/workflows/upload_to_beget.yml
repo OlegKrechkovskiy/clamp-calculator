@@ -38,8 +38,8 @@ jobs:
         uses: borales/actions-yarn@v4
         with:
           cmd: build
-        # env:
-        #   VITE_API_URL: ${{ secrets.API_URL }}
+        env:
+          STATIC_EXPORT: 'true'
 
       - name: 📂 Sync files
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
