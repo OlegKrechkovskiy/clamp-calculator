@@ -42,5 +42,5 @@
 #           protocol: ftp
 #           password: ${{ secrets.FTP_PASSWORD }}
 #           username: ${{ secrets.FTP_USERNAME }}
-#           local-dir: dist/
+#           local-dir: out/
 #           server-dir: /www/myxlxal.ru/

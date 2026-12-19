@@ -48,5 +48,5 @@ jobs:
           protocol: ftps
           password: ${{ secrets.FTP_PASSWORD }}
           username: ${{ secrets.FTP_USERNAME }}
-          local-dir: dist/
+          local-dir: out/
           server-dir: /defail_beget_page/public_html/clamp-calculate/

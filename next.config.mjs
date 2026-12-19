@@ -7,6 +7,11 @@ const nextConfig = {
     // Отключаем проверку линтера на этапе сборки,
     // чтобы не блокировать деплой некритичными предупреждениями.
     ignoreDuringBuilds: true
+  },
+  output: 'export',
+  trailingSlash: true,
+  images: {
+    unoptimized: true
   }
 };
 

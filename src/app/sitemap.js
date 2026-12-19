@@ -1,3 +1,5 @@
+export const dynamic = 'force-static';
+
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://clampcalculator.vercel.app';
 const locales = ['en', 'ru'];
 const LAST_MODIFIED = new Date('2026-09-11').toISOString();
