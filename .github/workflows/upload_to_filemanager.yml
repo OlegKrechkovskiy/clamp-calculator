@@ -1,6 +1,8 @@
 name: uploading to ftpupload
 run-name: ${{ github.actor }} uploading to ftpupload  🚀
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
     types:
@@ -8,7 +10,7 @@ on:
 jobs:
 
   web-deploy:
-    if: github.event.pull_request.merged == true
+    # if: github.event.pull_request.merged == true
     name: 🎉 Build & Deploy
     runs-on: ubuntu-latest
 
@@ -45,8 +47,8 @@ jobs:
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
           server: ${{ secrets.FTP_SERVER }}
-          protocol: ftps
+          protocol: ftp
           password: ${{ secrets.FTP_PASSWORD }}
           username: ${{ secrets.FTP_USERNAME }}
           local-dir: out/
-          server-dir: /htdocs
+          server-dir: /htdocs/
