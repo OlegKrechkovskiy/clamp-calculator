@@ -5,6 +5,7 @@ import Fields from '@/components/Fields/Fields';
 import Popup from '@/components/Popup/Popup';
 import ResultDisplay from '@/components/ResultDisplay/ResultDisplay';
 import SelectUnit from '@/components/SelectUnit/SelectUnit';
+import { calculateClamp } from '@/utils/clamp';
 import styles from './ClampFunction.module.scss';
 
 const ClampFunction = () => {
@@ -15,9 +16,6 @@ const ClampFunction = () => {
   const [maxValueSizePX, setMaxFontSizePX] = useState(32);
   const [pixelsPerRem, setPixelsPerRem] = useState(1);
   const [unitOfMeasurement, setUnitOfMeasurement] = useState('px');
-
-  const isSwap = minValueSizePX > maxValueSizePX;
-  const error = minWidthPX >= maxWidthPX ? t('minWidthError') : '';
 
   const fields = [
     {
@@ -74,16 +72,16 @@ const ClampFunction = () => {
     setTimeout(() => (toggleResult.current.classList.remove('jelloHorizontal')), 2000);
   };
 
-  const minWidth = minWidthPX / pixelsPerRem;
-  const maxWidth = maxWidthPX / pixelsPerRem;
+  const { clampFunc, errorCode } = calculateClamp({
+    minWidthPX,
+    maxWidthPX,
+    minValueSizePX,
+    maxValueSizePX,
+    pixelsPerRem,
+    unitOfMeasurement,
+  });
 
-  const slope = !isSwap ? ((maxValueSizePX - minValueSizePX) / (maxWidth - minWidth)) : ((minValueSizePX - maxValueSizePX) / (minWidth - maxWidth));
-  const yAxisIntersection = !isSwap ? -minWidth * slope + minValueSizePX : -maxWidth * slope + maxValueSizePX;
-
-  const clampFunc = !isSwap ?
-    `clamp(${minValueSizePX}${unitOfMeasurement}, calc(${yAxisIntersection.toFixed(4)}${unitOfMeasurement} + ${(slope * 100).toFixed(4)}vw), ${maxValueSizePX}${unitOfMeasurement})`
-    :
-    `clamp(${maxValueSizePX}${unitOfMeasurement}, calc(${(slope * 100).toFixed(4)}vw + ${yAxisIntersection.toFixed(4)}${unitOfMeasurement}), ${minValueSizePX}${unitOfMeasurement})`
+  const error = errorCode === 'minWidthError' ? t('minWidthError') : '';
 
   return (
     <div className='container'>

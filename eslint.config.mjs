@@ -47,7 +47,7 @@ export default [
       'react/react-in-jsx-scope': 'off',
       'react/no-unknown-property': ['warn', { ignore: ['scroll-lock'] }],
       'import/extensions': 'off',
-      'import/no-unresolved': ['error', { ignore: ['^@/', '^next-intl', '^i18next', '^react-i18next'] }],
+      'import/no-unresolved': ['error', { ignore: ['^@/', '^next-intl', '^i18next', '^react-i18next', '^vitest', '^vite'] }],
     },
   },
 ];
