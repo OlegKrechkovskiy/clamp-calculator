@@ -3,11 +3,11 @@ import propTypes from 'prop-types';
 import { useTranslations } from 'next-intl';
 import styles from './Popup.module.scss';
 
-const Popup = ({ clampFunc }) => {
+const Popup = ({ clampFunc, popupRef }) => {
   const t = useTranslations();
 
   const closeDialog = () => {
-    window.popup.close();
+    popupRef.current.close();
     document.body.classList.remove('scroll-lock');
   };
 
@@ -49,7 +49,7 @@ const Popup = ({ clampFunc }) => {
 
 Popup.propTypes = {
   clampFunc: propTypes.string,
-  closeDialog: propTypes.func,
+  popupRef: propTypes.object
 };
 
 export default Popup;

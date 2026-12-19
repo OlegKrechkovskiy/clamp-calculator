@@ -22,7 +22,7 @@ const Fields = ({ fields, unitOfMeasurement }) => {
     <>
       {fields.map((field, index) => {
         const isDisabled =
-          field.id === 'pxRem' && (unitOfMeasurement === 'px' || unitOfMeasurement === '%');
+          field.id === 'pxRem' && unitOfMeasurement === 'px';
 
         return (
           <div className={styles['block__item']} key={index}>

@@ -6,7 +6,6 @@ import styles from './ResultDisplay.module.scss';
 const ResultDisplay = ({
   error,
   clampFunc,
-  unitOfMeasurement,
   copyToClipboard,
   result,
   copyShow
@@ -43,12 +42,6 @@ const ResultDisplay = ({
           </span>
         </div>
       )}
-
-      {unitOfMeasurement === "%" && (
-        <p className={styles['result__description']}>
-          {t('percentWarning')}
-        </p>
-      )}
     </div>
   );
 };
@@ -58,8 +51,7 @@ ResultDisplay.propTypes = {
   clampFunc: propTypes.string,
   copyToClipboard: propTypes.func,
   result: propTypes.object,
-  copyShow: propTypes.object,
-  unitOfMeasurement: propTypes.string
+  copyShow: propTypes.object
 };
 
 export default ResultDisplay;

@@ -15,6 +15,7 @@ const ClampFunction = () => {
   const [minValueSizePX, setMinFontSizePX] = useState(16);
   const [maxValueSizePX, setMaxFontSizePX] = useState(32);
   const [pixelsPerRem, setPixelsPerRem] = useState(1);
+  const [pixelsPerRemIsCustom, setPixelsPerRemIsCustom] = useState(false);
   const [unitOfMeasurement, setUnitOfMeasurement] = useState('px');
 
   const fields = [
@@ -46,12 +47,16 @@ const ClampFunction = () => {
       id: 'pxRem',
       title: t('pixelsPerRem'),
       func: pixelsPerRem,
-      setFunc: setPixelsPerRem
+      setFunc: (value) => {
+        setPixelsPerRem(value);
+        setPixelsPerRemIsCustom(true);
+      }
     }
   ];
 
   const copyShow = useRef();
   const result = useRef();
+  const popupRef = useRef(null);
 
   const copyToClipboard = (showMEss, text, toggleResult) => {
     // Если браузер поддерживает Clipboard API, то копируем в буфер обмена
@@ -61,15 +66,17 @@ const ClampFunction = () => {
       toggleResult.current.classList.add('jelloHorizontal');
       setTimeout(() => (showMEss.current.style.opacity = '0', toggleResult.current.classList.remove('jelloHorizontal')), 5000);
     } else {
-      window.popup.showModal();
+      popupRef.current.showModal();
       document.body.classList.add('scroll-lock');
     }
   };
 
   const changeUnion = (union, toggleResult) => {
-    union === 'rem' ? setPixelsPerRem(16) : setPixelsPerRem(1);
+    if (!pixelsPerRemIsCustom) {
+      union === 'rem' ? setPixelsPerRem(16) : setPixelsPerRem(1);
+    }
     toggleResult.current.classList.add('jelloHorizontal');
-    setTimeout(() => (toggleResult.current.classList.remove('jelloHorizontal')), 2000);
+    setTimeout(() => toggleResult.current.classList.remove('jelloHorizontal'), 2000);
   };
 
   const { clampFunc, errorCode } = calculateClamp({
@@ -113,10 +120,9 @@ const ClampFunction = () => {
         copyToClipboard={copyToClipboard}
         result={result}
         copyShow={copyShow}
-        unitOfMeasurement={unitOfMeasurement}
       />
 
-      <Popup clampFunc={clampFunc}/>
+      <Popup clampFunc={clampFunc} popupRef={popupRef} />
     </div>
   );
 };
